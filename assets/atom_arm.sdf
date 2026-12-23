@@ -490,5 +490,6 @@
             <cmd_max>1</cmd_max>
         </plugin>
 
+      <plugin filename="ignition-gazebo-joint-state-publisher-system" name="ignition::gazebo::systems::JointStatePublisher"/>
     </model>
 </sdf>

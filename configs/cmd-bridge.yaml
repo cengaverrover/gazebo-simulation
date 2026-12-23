@@ -1,0 +1,54 @@
+# ROS -> Gazebo eklem hız komutları (rover_teleop.py bunları yayınlar)
+- ros_topic_name: "/model/atom_body/joint/LL_FW/cmd_vel"
+  gz_topic_name: "/model/atom_body/joint/LL_FW/cmd_vel"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: ROS_TO_GZ
+
+- ros_topic_name: "/model/atom_body/joint/LL_BW/cmd_vel"
+  gz_topic_name: "/model/atom_body/joint/LL_BW/cmd_vel"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: ROS_TO_GZ
+
+- ros_topic_name: "/model/atom_body/joint/RL_FW/cmd_vel"
+  gz_topic_name: "/model/atom_body/joint/RL_FW/cmd_vel"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: ROS_TO_GZ
+
+- ros_topic_name: "/model/atom_body/joint/RL_BW/cmd_vel"
+  gz_topic_name: "/model/atom_body/joint/RL_BW/cmd_vel"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: ROS_TO_GZ
+
+- ros_topic_name: "/model/atom_arm/joint/STEM_A1/cmd_vel"
+  gz_topic_name: "/model/atom_arm/joint/STEM_A1/cmd_vel"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: ROS_TO_GZ
+
+- ros_topic_name: "/model/atom_arm/joint/A1_A2/cmd_vel"
+  gz_topic_name: "/model/atom_arm/joint/A1_A2/cmd_vel"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: ROS_TO_GZ
+
+- ros_topic_name: "/model/atom_arm/joint/A2_A3/cmd_vel"
+  gz_topic_name: "/model/atom_arm/joint/A2_A3/cmd_vel"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: ROS_TO_GZ
+
+- ros_topic_name: "/model/atom_arm/joint/A3_A4/cmd_vel"
+  gz_topic_name: "/model/atom_arm/joint/A3_A4/cmd_vel"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: ROS_TO_GZ
+
+- ros_topic_name: "/model/atom_arm/joint/A4_A5/cmd_vel"
+  gz_topic_name: "/model/atom_arm/joint/A4_A5/cmd_vel"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: ROS_TO_GZ
