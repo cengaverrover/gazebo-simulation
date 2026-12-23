@@ -1,5 +1,6 @@
 from launch import LaunchDescription
 from launch.actions import ExecuteProcess, DeclareLaunchArgument
+from launch.conditions import IfCondition
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
 from launch.substitutions import Command, LaunchConfiguration
@@ -14,9 +15,20 @@ def generate_launch_description():
     root = os.getcwd()
 
     world = LaunchConfiguration('world')
+    teleop = LaunchConfiguration('teleop')
 
     urdf = os.path.join(root, "assets", "atom_full.urdf")
     bridge_config = os.path.join(root, "configs", "ros-gz-bridge.yaml")
+    cmd_bridge_config = os.path.join(root, "configs", "cmd-bridge.yaml")
+
+    # Sensor frames that Gazebo publishes but the URDF does not contain.
+    # Without these Foxglove shows "Missing transform" for the cameras.
+    # NOTE: identity transforms (sensors are drawn at the rover origin).
+    extra_sensor_frames = [
+        'atom/atom_body/depth_camera/depth_sensor',
+        'atom/atom_body/depth_camera/camera_sensor',
+        'atom/atom_arm/arm_camera/camera_sensor',
+    ]
 
     return LaunchDescription([
         
@@ -24,6 +36,12 @@ def generate_launch_description():
         DeclareLaunchArgument(
             'world',
             default_value='flat_world.sdf'
+        ),
+
+        # Set teleop:=false to start without the Foxglove teleop node
+        DeclareLaunchArgument(
+            'teleop',
+            default_value='true'
         ),
 
         # Launches simulation
@@ -63,6 +81,26 @@ def generate_launch_description():
             output='screen'
         ),
 
+        # ros->gz joint velocity commands (published by teleop/rover_teleop.py)
+        Node(
+            package='ros_gz_bridge',
+            executable='parameter_bridge',
+            name='cmd_bridge',
+            parameters=[{
+                'config_file': cmd_bridge_config
+            }],
+            output='screen',
+            condition=IfCondition(teleop)
+        ),
+
+        # Foxglove panels (/foxglove_keys, /foxglove_input, /EMERGENCY) -> joint commands
+        ExecuteProcess(
+            cmd=['python3', 'rover_teleop.py'],
+            cwd=os.path.join(root, "teleop"),
+            output='screen',
+            condition=IfCondition(teleop)
+        ),
+
         # URDF file host, used by foxglove
         ExecuteProcess(
             cmd=[
@@ -98,4 +136,14 @@ def generate_launch_description():
             ],
             output='screen'
         ),
+
+        # Camera frames missing from the URDF (see extra_sensor_frames above)
+        *[
+            Node(
+                package='tf2_ros',
+                executable='static_transform_publisher',
+                arguments=['--frame-id', 'atom', '--child-frame-id', frame],
+            )
+            for frame in extra_sensor_frames
+        ],
     ])
